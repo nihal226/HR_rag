@@ -10,7 +10,7 @@ st.set_page_config(
     page_icon="🤖"
 )
 
-st.title("🤖 HR Policy Assistant by Nihal (Saniya's BoyFriend)")
+st.title("🤖 HR Policy Assistant ")
 
 st.caption("Ask me anything about the company HR policy document.")
 
