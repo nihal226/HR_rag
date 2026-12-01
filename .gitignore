@@ -1,2 +1,3 @@
 basicragenvironment
 .env
+data\faiss_index
