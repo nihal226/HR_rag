@@ -5,7 +5,8 @@ import os
 from langchain_community.vectorstores import FAISS
 from hr_assistant import config
 from hr_assistant.embeddings import get_embeddings_model
-
+from hr_assistant.logger import get_logger
+logger=get_logger(__name__)
 # build vector store using FAISS
 def build_vector_store(chunks):
     """ embed every chunk and build a 
@@ -33,4 +34,5 @@ def get_retriever(vector_store, k: int = config.TOP_K_RESULTS):
     """Turn a vector store to a retriever that in turn return 
         the top-K matching chunks because AI only knows 
         retriver no vector store and all"""
+    logger.info("Creating retriever with top_k=",k)
     return vector_store.as_retriever(search_kwargs={"k":k})
