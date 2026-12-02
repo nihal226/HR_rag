@@ -1,3 +1,48 @@
-basicragenvironment
+
+# Virtual Environment
+basicragenvironment/
+.venv/
+venv/
+env/
+
+# Environment Variables and Secrets
 .env
-data\faiss_index
+.env.*
+!.env.example
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# FAISS Vector Database
+data/faiss_index/
+*.faiss
+*.index
+
+# Generated Run / Log Files
+run_*.json
+*.log
+logs/
+
+# IDE Settings
+.vscode/
+.idea/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary Files
+*.tmp
+*.bak
+*.swp
+
+# Build Files
+build/
+dist/
+*.egg-info/

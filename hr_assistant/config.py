@@ -34,6 +34,9 @@ LANGSMITH_PROJECT = get_secret(
 )
 LANGSMITH_AGENT_ID = get_secret("LANGSMITH_AGENT_ID")
 
+#GUARD MODEL
+GUARD_MODEL_NAME="openai/gpt-oss-safeguard-20b"
+
 
 DATA_FILE_PATH = os.path.join("data", "hr_policy.txt")
 

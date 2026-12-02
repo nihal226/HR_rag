@@ -9,6 +9,7 @@ from hr_assistant.llm import get_llm
 from hr_assistant.splitter import split_into_chunks
 from hr_assistant.tools import create_search_tool
 from hr_assistant.logger import get_logger
+from hr_assistant.guardrails import REFUSAL_MESSAGE, check_input, check_output
 from hr_assistant.vector_store import(
     build_vector_store,
     get_retriever,
@@ -59,8 +60,19 @@ def build_hr_assistant(file_path: str = config.DATA_FILE_PATH):
 
 def ask(agent, question: str) -> str:
     """Ask the agent a question and
+
     return its final answer as plain text."""
 
+    #input guard for checking if the qn is safe
+    input_is_safe, _ =check_input(question)
+    if not input_is_safe:
+        return REFUSAL_MESSAGE
     response = agent.invoke({"messages": [{"role": "user", "content": question}]})
+    #output guard after llm system nswer 
+    output_is_safe, _ =check_output(answer)
+    if not output_is_safe:
+        return REFUSAL_MESSAGE
 
-    return response["messages"][-1].content
+    answer= response["messages"][-1].content
+    logger.info("Final answer: %s", answer)
+    return answer

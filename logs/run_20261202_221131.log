@@ -15,3 +15,18 @@ ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
 2026-12-02 22:11:32,365 | INFO | hr_assistant.llm | Groq LLM initialized successfully
 2026-12-02 22:11:32,366 | INFO | hr_assistant.agent | Creating HR agent
 2026-12-02 22:11:32,369 | INFO | hr_assistant.agent | HR agent created successfully with 1 tool(s)
+2026-12-02 22:11:43,336 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 22:11:43,350 | INFO | hr_assistant.tools | HR policy search called with query: company
+2026-12-02 22:11:44,361 | INFO | hr_assistant.tools | Retrieved 3 matching chunks for HR policy query
+2026-12-02 22:11:44,361 | INFO | hr_assistant.tools | Successfully returned HR policy search results
+2026-12-02 22:11:44,989 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 22:12:20,366 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 22:12:20,370 | INFO | hr_assistant.tools | HR policy search called with query: holiday policy
+2026-12-02 22:12:20,745 | INFO | hr_assistant.tools | Retrieved 3 matching chunks for HR policy query
+2026-12-02 22:12:20,745 | INFO | hr_assistant.tools | Successfully returned HR policy search results
+2026-12-02 22:12:22,037 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 22:16:17,180 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 22:16:17,185 | INFO | hr_assistant.tools | HR policy search called with query: how to make coffee
+2026-12-02 22:16:17,617 | INFO | hr_assistant.tools | Retrieved 3 matching chunks for HR policy query
+2026-12-02 22:16:17,618 | INFO | hr_assistant.tools | Successfully returned HR policy search results
+2026-12-02 22:16:18,027 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
