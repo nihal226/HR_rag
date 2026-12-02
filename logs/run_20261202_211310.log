@@ -14,3 +14,4 @@ ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
 2026-12-02 21:13:11,576 | INFO | hr_assistant.llm | Groq LLM initialized successfully
 2026-12-02 21:13:11,576 | INFO | hr_assistant.agent | Creating HR agent
 2026-12-02 21:13:11,580 | INFO | hr_assistant.agent | HR agent created successfully with 1 tool(s)
+2026-12-02 21:13:37,494 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
