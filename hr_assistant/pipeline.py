@@ -8,6 +8,7 @@ from hr_assistant.document_loader import load_document
 from hr_assistant.llm import get_llm
 from hr_assistant.splitter import split_into_chunks
 from hr_assistant.tools import create_search_tool
+from hr_assistant.logger import get_logger
 from hr_assistant.vector_store import(
     build_vector_store,
     get_retriever,
@@ -15,6 +16,9 @@ from hr_assistant.vector_store import(
     vector_store_exists,
     save_vector_store
 )
+from hr_assistant.tracing import check_langsmith_tracing
+
+logger=get_logger(__name__)
 
 
 def build_vector_store_for_document(file_path: str = config.DATA_FILE_PATH):
@@ -42,6 +46,7 @@ def build_hr_assistant(file_path: str = config.DATA_FILE_PATH):
     """Build the full RAG agent, ready to answer questions."""
 
     config.check_api_keys()
+    check_langsmith_tracing()
 
     vector_store = build_vector_store_for_document(file_path)
     retriever = get_retriever(vector_store)

@@ -20,6 +20,10 @@ def get_secret(key):
 
 GROQ_API_KEY = get_secret("GROQ_API_KEY")
 JINA_API_KEY = get_secret("JINA_API_KEY")
+LANGSMITH_TRACING=get_secret("LANGSMITH_TRACING","false")
+LANGSMITH_ENDPOINT=get_secret("LANGSMITH_ENDPOINT")
+LANGSMITH_API_KEY=get_secret("LANGSMITH_API_KEY")
+LANGSMITH_AGENT_ID=get_secret("LANGSMITH_AGENT_ID")
 
 DATA_FILE_PATH = os.path.join("data", "hr_policy.txt")
 
