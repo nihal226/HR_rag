@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-def get_secret(key):
+def get_secret(key, default=None):
     """Read secrets from Streamlit Cloud or local .env file."""
     try:
         value = st.secrets.get(key)
@@ -15,15 +15,25 @@ def get_secret(key):
     except Exception:
         pass
 
-    return os.getenv(key)
+    return os.getenv(key, default)
 
 
 GROQ_API_KEY = get_secret("GROQ_API_KEY")
 JINA_API_KEY = get_secret("JINA_API_KEY")
-LANGSMITH_TRACING=get_secret("LANGSMITH_TRACING","false")
-LANGSMITH_ENDPOINT=get_secret("LANGSMITH_ENDPOINT")
-LANGSMITH_API_KEY=get_secret("LANGSMITH_API_KEY")
-LANGSMITH_AGENT_ID=get_secret("LANGSMITH_AGENT_ID")
+
+# LangSmith configuration
+LANGSMITH_TRACING = get_secret("LANGSMITH_TRACING", "false")
+LANGSMITH_ENDPOINT = get_secret(
+    "LANGSMITH_ENDPOINT",
+    "https://api.smith.langchain.com"
+)
+LANGSMITH_API_KEY = get_secret("LANGSMITH_API_KEY")
+LANGSMITH_PROJECT = get_secret(
+    "LANGSMITH_PROJECT",
+    "HR-RAG-Assistant"
+)
+LANGSMITH_AGENT_ID = get_secret("LANGSMITH_AGENT_ID")
+
 
 DATA_FILE_PATH = os.path.join("data", "hr_policy.txt")
 
