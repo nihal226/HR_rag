@@ -1,0 +1,37 @@
+2026-12-02 17:03:28,694 | INFO | hr_assistant.vector_store | FAISS vector store exists: True
+2026-12-02 17:03:28,694 | INFO | hr_assistant.vector_store | Loading FAISS vector store from: data\faiss_index
+2026-12-02 17:03:28,695 | INFO | hr_assistant.embeddings | Initializing embedding model: jina-embeddings-v5-text-small
+2026-12-02 17:03:28,695 | INFO | hr_assistant.embeddings | Embedding model initialized successfully
+2026-12-02 17:03:28,700 | INFO | faiss.loader | Loading faiss with AVX2 support.
+2026-12-02 17:03:28,700 | INFO | faiss.loader | Could not load library with AVX2 support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+2026-12-02 17:03:28,700 | INFO | faiss.loader | Loading faiss.
+2026-12-02 17:03:29,064 | INFO | faiss.loader | Successfully loaded faiss.
+2026-12-02 17:03:29,105 | INFO | hr_assistant.vector_store | FAISS vector store loaded successfully
+2026-12-02 17:03:29,105 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-12-02 17:03:29,106 | INFO | hr_assistant.vector_store | Retriever created successfully
+2026-12-02 17:03:29,108 | INFO | hr_assistant.llm | Initializing Groq LLM: openai/gpt-oss-120b
+2026-12-02 17:03:29,648 | INFO | hr_assistant.llm | Groq LLM initialized successfully
+2026-12-02 17:03:29,648 | INFO | hr_assistant.agent | Creating HR agent
+2026-12-02 17:03:29,652 | INFO | hr_assistant.agent | HR agent created successfully with 1 tool(s)
+2026-12-02 17:03:50,433 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 17:03:50,447 | INFO | hr_assistant.tools | HR policy search called with query: which HR assistant are you
+2026-12-02 17:03:51,716 | INFO | hr_assistant.tools | Retrieved 3 matching chunks for HR policy query
+2026-12-02 17:03:51,716 | INFO | hr_assistant.tools | Successfully returned HR policy search results
+2026-12-02 17:03:52,145 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 17:04:28,719 | INFO | hr_assistant.vector_store | FAISS vector store exists: True
+2026-12-02 17:04:28,719 | INFO | hr_assistant.vector_store | Loading FAISS vector store from: data\faiss_index
+2026-12-02 17:04:28,720 | INFO | hr_assistant.embeddings | Initializing embedding model: jina-embeddings-v5-text-small
+2026-12-02 17:04:28,720 | INFO | hr_assistant.embeddings | Embedding model initialized successfully
+2026-12-02 17:04:28,721 | INFO | hr_assistant.vector_store | FAISS vector store loaded successfully
+2026-12-02 17:04:28,721 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-12-02 17:04:28,721 | INFO | hr_assistant.vector_store | Retriever created successfully
+2026-12-02 17:04:28,723 | INFO | hr_assistant.llm | Initializing Groq LLM: openai/gpt-oss-120b
+2026-12-02 17:04:29,143 | INFO | hr_assistant.llm | Groq LLM initialized successfully
+2026-12-02 17:04:29,143 | INFO | hr_assistant.agent | Creating HR agent
+2026-12-02 17:04:29,146 | INFO | hr_assistant.agent | HR agent created successfully with 1 tool(s)
+2026-12-02 17:04:29,885 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 17:04:29,887 | INFO | hr_assistant.tools | HR policy search called with query: company name HR policy
+2026-12-02 17:04:30,558 | INFO | hr_assistant.tools | Retrieved 3 matching chunks for HR policy query
+2026-12-02 17:04:30,558 | INFO | hr_assistant.tools | Successfully returned HR policy search results
+2026-12-02 17:04:31,013 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
