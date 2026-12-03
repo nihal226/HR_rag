@@ -15,33 +15,41 @@ from hr_assistant.vector_store import(
     get_retriever,
     load_vector_store,
     vector_store_exists,
-    save_vector_store
+    
 )
 from hr_assistant.tracing import check_langsmith_tracing
 
 logger=get_logger(__name__)
 
 
-def build_vector_store_for_document(file_path: str = config.DATA_FILE_PATH):
-    """Load + split + embed the document, reusing a saved index if we have one."""
+
+def build_vector_store_for_document(
+    file_path: str = config.DATA_FILE_PATH
+):
+    """
+    Load, split and embed the document,
+    reusing an existing Qdrant Cloud collection if available.
+    """
 
     if vector_store_exists():
-        print("Found a saved vector store on disk, loading it (fast, no re-embedding).")
+        print("Found existing Qdrant collection. Loading it...")
         return load_vector_store()
 
-    print("No saved vector store found, building one from scratch...")
+    print("No existing Qdrant collection found. Building one...")
 
     documents = load_document(file_path)
     chunks = split_into_chunks(documents)
 
-    print(f"Loaded '{file_path}' and split it into {len(chunks)} chunks.")
+    print(
+        f"Loaded '{file_path}' and split it into {len(chunks)} chunks."
+    )
 
     vector_store = build_vector_store(chunks)
-    save_vector_store(vector_store)
 
-    print("Vector store built and saved to disk for next time.")
+    print("Vector store built and uploaded to Qdrant Cloud successfully.")
 
     return vector_store
+
 
 def build_hr_assistant(file_path: str = config.DATA_FILE_PATH):
     """Build the full RAG agent, ready to answer questions."""
@@ -68,11 +76,12 @@ def ask(agent, question: str) -> str:
     if not input_is_safe:
         return REFUSAL_MESSAGE
     response = agent.invoke({"messages": [{"role": "user", "content": question}]})
+    answer= response["messages"][-1].content
+    logger.info("Final answer: %s", answer)
     #output guard after llm system nswer 
     output_is_safe, _ =check_output(answer)
     if not output_is_safe:
         return REFUSAL_MESSAGE
 
-    answer= response["messages"][-1].content
-    logger.info("Final answer: %s", answer)
+    
     return answer

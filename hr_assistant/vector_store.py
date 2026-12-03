@@ -5,7 +5,10 @@ Store chunk embeddings in FAISS so we can search them later.
 
 import os
 
-from langchain_community.vectorstores import FAISS
+from langchain_qdrant import QdrantVectorStore
+from qdrant_client import QdrantClient
+
+
 from hr_assistant import config
 from hr_assistant.embeddings import get_embeddings_model
 from hr_assistant.logger import get_logger
@@ -13,91 +16,96 @@ from hr_assistant.logger import get_logger
 logger = get_logger(__name__)
 
 
-# Build vector store using FAISS
+
 def build_vector_store(chunks):
     """
-    Embed every chunk and build a searchable FAISS index in memory.
+    Embed every chunk and store vectors in Qdrant Cloud.
     """
 
-    logger.info("Building FAISS vector store with %d chunks", len(chunks))
+    logger.info(
+        "Building Qdrant Cloud vector store with %d chunks",
+        len(chunks)
+    )
 
     try:
         embeddings_model = get_embeddings_model()
 
-        vector_store = FAISS.from_documents(
-            chunks,
-            embeddings_model
+        vector_store = QdrantVectorStore.from_documents(
+            documents=chunks,
+            embedding=embeddings_model,
+            url=config.QDRANT_URL,
+            api_key=config.QDRANT_API_KEY,
+            collection_name=config.QDRANT_COLLECTION_NAME,
         )
 
-        logger.info("FAISS vector store built successfully")
+        logger.info("Qdrant Cloud vector store built successfully")
 
         return vector_store
 
     except Exception:
-        logger.exception("Failed to build FAISS vector store")
+        logger.exception("Failed to build Qdrant Cloud vector store")
         raise
 
 
-# Save vector store locally
-def save_vector_store(
-    vector_store,
-    path: str = config.VECTOR_STORE_PATH
-) -> None:
-    """
-    Save the FAISS index locally so we don't have to rebuild it every time.
-    """
-
-    logger.info("Saving FAISS vector store to: %s", path)
-
-    try:
-        vector_store.save_local(path)
-
-        logger.info("FAISS vector store saved successfully")
-
-    except Exception:
-        logger.exception("Failed to save FAISS vector store")
-        raise
 
 
 # Load previously saved vector store
-def load_vector_store(path: str = config.VECTOR_STORE_PATH):
+
+def load_vector_store():
     """
-    Load a previously saved FAISS index from local storage.
+    Connect to an existing Qdrant Cloud collection.
     """
 
-    logger.info("Loading FAISS vector store from: %s", path)
+    logger.info(
+        "Loading Qdrant Cloud vector store: %s",
+        config.QDRANT_COLLECTION_NAME
+    )
 
     try:
         embeddings_model = get_embeddings_model()
 
-        vector_store = FAISS.load_local(
-            path,
-            embeddings_model,
-            allow_dangerous_deserialization=True
+        vector_store = QdrantVectorStore.from_existing_collection(
+            embedding=embeddings_model,
+            url=config.QDRANT_URL,
+            api_key=config.QDRANT_API_KEY,
+            collection_name=config.QDRANT_COLLECTION_NAME
         )
 
-        logger.info("FAISS vector store loaded successfully")
+        logger.info("Qdrant Cloud vector store loaded successfully")
 
         return vector_store
 
     except Exception:
-        logger.exception("Failed to load FAISS vector store")
+        logger.exception("Failed to load Qdrant Cloud vector store")
         raise
 
 
+
 # Check whether vector store exists
-def vector_store_exists(
-    path: str = config.VECTOR_STORE_PATH
-) -> bool:
+
+def vector_store_exists() -> bool:
     """
-    Check if a saved FAISS index already exists locally.
+    Check if the Qdrant Cloud collection already exists.
     """
 
-    exists = os.path.exists(os.path.join(path, "index.faiss"))
+    try:
+        client = QdrantClient(
+            url=config.QDRANT_URL,
+            api_key=config.QDRANT_API_KEY
+        )
 
-    logger.info("FAISS vector store exists: %s", exists)
+        exists = client.collection_exists(
+            collection_name=config.QDRANT_COLLECTION_NAME
+        )
 
-    return exists
+        logger.info("Qdrant vector store exists: %s", exists)
+
+        return exists
+
+    except Exception:
+        logger.exception("Failed to check Qdrant collection existence")
+        raise
+
 
 
 # Convert vector store into a retriever

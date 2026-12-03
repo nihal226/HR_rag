@@ -13,7 +13,8 @@ langchain-text-splitters
 
 #VECTORSTORE
 
-faiss-cpu
+langchain-qdrant
+qdrant-client
 
 #notebook
 

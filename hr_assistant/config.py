@@ -36,11 +36,12 @@ LANGSMITH_AGENT_ID = get_secret("LANGSMITH_AGENT_ID")
 
 #GUARD MODEL
 GUARD_MODEL_NAME="openai/gpt-oss-safeguard-20b"
-
-
 DATA_FILE_PATH = os.path.join("data", "hr_policy.txt")
 
-VECTOR_STORE_PATH = os.path.join("data", "faiss_index")
+#CLOUD VECTOR DB
+QDRANT_URL=get_secret("QDRANT_URL")
+QDRANT_API_KEY=get_secret("QDRANT_API_KEY")
+QDRANT_COLLECTION_NAME=get_secret("QDRANT_COLLECTION_NAME","hr_policy")
 
 LLM_MODEL_NAME = "openai/gpt-oss-120b"
 
