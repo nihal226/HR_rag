@@ -18,6 +18,7 @@ def get_secret(key, default=None):
     return os.getenv(key, default)
 
 
+
 GROQ_API_KEY = get_secret("GROQ_API_KEY")
 JINA_API_KEY = get_secret("JINA_API_KEY")
 

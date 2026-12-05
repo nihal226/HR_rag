@@ -46,3 +46,9 @@ desktop.ini
 build/
 dist/
 *.egg-info/
+
+test_qdrant.py
+
+#aws secrets
+hr-rag-nihal_accessKeys.csv
+key_to_connect.pem

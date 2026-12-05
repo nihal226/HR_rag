@@ -24,3 +24,7 @@ ipykernel
 #webapp
 
 streamlit
+
+#evaluation
+
+openevals

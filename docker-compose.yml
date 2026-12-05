@@ -1,0 +1,10 @@
+services:
+  # The always-on web app - a "service" in the microservices sense.
+  # Starts with `docker compose up`.
+  app:
+    build: .
+    command: streamlit run app.py --server.address=0.0.0.0
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
